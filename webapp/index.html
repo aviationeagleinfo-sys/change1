@@ -6,9 +6,14 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
-window.OneSignalDeferred=window.OneSignalDeferred||[];
-OneSignalDeferred.push(async function(OneSignal){await OneSignal.init({appId:"14e0616f-1942-4e99-98e2-c7591b690bed",serviceWorkerPath:"webapp/push/OneSignalSDKWorker.js",serviceWorkerParam:{scope:"/webapp/push/"}});});
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "14e0616f-1942-4e99-98e2-c7591b690bed",
+    });
+  });
 </script>
 <style>
 :root{--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s6:48px;--t0:.8rem;--t1:1rem;--t2:1.25rem;--t3:1.563rem;--t4:2.441rem;--bg:#2a3d72;--ink:#ffffff;--mute:#d6dcea;--red:#f8c200;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.16)}
