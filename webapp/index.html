@@ -2,21 +2,21 @@
 <html lang="it"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Change in Cardiology</title>
-<meta name="theme-color" content="#0d1024">
+<meta name="theme-color" content="#2a3d72">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
 window.OneSignalDeferred=window.OneSignalDeferred||[];
-OneSignalDeferred.push(async function(OneSignal){await OneSignal.init({appId:"14e0616f-1942-4e99-98e2-c7591b690bed",serviceWorkerPath:"https://change.drgiuseppemusumeci.com/webapp/OneSignalSDKWorker.js",serviceWorkerParam:{scope:"/webapp/"}});});
+OneSignalDeferred.push(async function(OneSignal){await OneSignal.init({appId:"14e0616f-1942-4e99-98e2-c7591b690bed",serviceWorkerPath:"webapp/push/OneSignalSDKWorker.js",serviceWorkerParam:{scope:"/webapp/push/"}});});
 </script>
 <style>
-:root{--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s6:48px;--t0:.8rem;--t1:1rem;--t2:1.25rem;--t3:1.563rem;--t4:2.441rem;--bg:#0d1024;--ink:#f4f2f7;--mute:#b4b4cc;--red:#ff3b52;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.16)}
+:root{--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s6:48px;--t0:.8rem;--t1:1rem;--t2:1.25rem;--t3:1.563rem;--t4:2.441rem;--bg:#2a3d72;--ink:#ffffff;--mute:#d6dcea;--red:#f8c200;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.16)}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font:var(--t1)/1.5 Inter,sans-serif;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60vmax at 100% 0,rgba(217,4,41,.35),transparent 60%),radial-gradient(60vmax at 0 80%,rgba(64,88,220,.3),transparent 60%)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60vmax at 100% 0,rgba(235,150,106,.35),transparent 60%),radial-gradient(60vmax at 0 80%,rgba(248,194,0,.18),transparent 60%)}
 h1,h2,h3{font-family:Outfit,sans-serif;line-height:1.15}
-header{min-height:40vh;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--s6) + env(safe-area-inset-top)) var(--s3) var(--s4);background:radial-gradient(circle at 80% 20%,#d90429,transparent 55%),linear-gradient(160deg,#3a0715,#0d1024)}
+header{min-height:40vh;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--s6) + env(safe-area-inset-top)) var(--s3) var(--s4);background:radial-gradient(circle at 80% 20%,#eb966a,transparent 55%),linear-gradient(160deg,#395296,#2a3d72)}
 h1{font-size:var(--t4);max-width:12ch;margin-bottom:var(--s1)}
 main{max-width:720px;margin:auto;padding:var(--s3) var(--s2)}
 h2{font-size:var(--t3);margin-bottom:var(--s2)}h3{font-size:var(--t2);margin:var(--s1) 0}
@@ -25,65 +25,121 @@ h2{font-size:var(--t3);margin-bottom:var(--s2)}h3{font-size:var(--t2);margin:var
 .mute{color:var(--mute);font-size:var(--t0)}
 button,.btn,input,select,textarea{font:inherit;border-radius:16px;padding:var(--s1) var(--s2);min-height:48px;border:1px solid var(--line);background:var(--glass);color:var(--ink)}
 .btn{display:inline-flex;align-items:center;text-decoration:none}
-button[aria-pressed=true],.primary{background:#d90429;border-color:#d90429}
+button[aria-pressed=true],.primary{background:#eb966a;border-color:#eb966a}
 input,select,textarea{width:100%;margin-bottom:var(--s2)}option{color:#000}
 .row{display:flex;gap:var(--s1);margin-bottom:var(--s2);flex-wrap:wrap}
-nav{position:fixed;left:var(--s1);right:var(--s1);bottom:calc(var(--s1) + env(safe-area-inset-bottom));max-width:720px;margin:auto;border-radius:24px;display:flex;padding:var(--s1);background:rgba(20,22,48,.8)}
+nav{position:fixed;left:var(--s1);right:var(--s1);bottom:calc(var(--s1) + env(safe-area-inset-bottom));max-width:720px;margin:auto;border-radius:24px;display:flex;padding:var(--s1);background:rgba(33,48,92,.92)}
 nav button{flex:1;border:0;background:none;padding:0;font-size:var(--t0)}
-nav button[aria-selected=true]{background:#d90429}
+nav button[aria-selected=true]{background:#eb966a}
 section[hidden]{display:none}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1,h2{color:#f8c200}
+button[aria-pressed=true],.primary,nav button[aria-selected=true]{color:#14203f;font-weight:600}
+.top{position:absolute;top:calc(8px + env(safe-area-inset-top));right:16px;display:flex;gap:8px}
+.badge{background:#f8c200;color:#14203f;border-radius:8px;padding:0 6px;margin-left:4px;font-size:.8rem}
+dialog{width:min(92vw,480px);max-height:80vh;margin:auto;border:1px solid var(--line);border-radius:24px;padding:24px;background:#2a3d72;color:#fff}
+dialog::backdrop{background:rgba(10,16,40,.75)}
 </style></head><body>
-<header><h1>Change in Cardiology</h1><p id="evento"></p><p class="mute">Programma dimostrativo: dati di esempio</p></header>
+<header><div class="top"><select id="lang" aria-label="Lingua / Language" style="width:auto;margin:0"><option value="it">Italiano</option><option value="en">English</option></select><button id="bell" aria-label="Notifiche / Notifications">🔔<span class="badge" id="n" hidden></span></button></div><h1>Change in Cardiology</h1><p id="evento"></p><p class="mute" data-i="demo">Programma dimostrativo: dati di esempio</p></header>
 <main>
-<section id="programma"><h2>Programma</h2><div class="row" id="giorni"></div><div id="lista"></div></section>
-<section id="agenda" hidden><h2>La mia agenda</h2><div id="mie"></div></section>
-<section id="avvisi" hidden><h2>Avvisi</h2>
-<div class="card"><p>Ricevi i cambi di programma. Su iPhone aggiungi prima l’app alla schermata Home.</p><br><button class="primary" id="push">Attiva le notifiche</button><p class="mute" id="pushmsg" role="status"></p></div><div id="news"></div></section>
-<section id="sede" hidden><h2>Sede</h2><div class="card" id="luogo"></div><div id="sale"></div></section>
-<section id="extra" hidden><h2>Materiali</h2><div id="materiali"></div>
-<h2>Domande ai relatori</h2><form class="card" id="form"><select name="sessione" aria-label="Sessione" required></select><textarea name="domanda" rows="4" maxlength="500" placeholder="La tua domanda" aria-label="La tua domanda" required></textarea><button class="primary">Invia domanda</button><p class="mute" id="esito" role="status">Non inserire dati di pazienti.</p></form></section>
+<section id="programma"><h2 data-i="programma">Programma</h2><div class="row" id="giorni"></div><div id="lista"></div></section>
+<section id="agenda" hidden><h2 data-i="mia">La mia agenda</h2><div id="mie"></div></section>
+<section id="avvisi" hidden><h2 data-i="avvisi">Avvisi</h2>
+<div class="card"><p data-i="ricevi"></p><br><button class="primary" id="push" data-i="attiva">Attiva le notifiche</button><p class="mute" id="pushmsg" role="status"></p></div><div id="news"></div></section>
+<section id="sede" hidden><h2 data-i="sede">Sede</h2><div class="card" id="luogo"></div><div id="sale"></div></section>
+<section id="extra" hidden><h2 data-i="materiali">Materiali</h2><div id="materiali"></div>
+<h2 data-i="domande">Domande ai relatori</h2><form class="card" id="form"><select name="sessione" aria-label="Sessione" required></select><textarea name="domanda" rows="4" maxlength="500" placeholder="La tua domanda" aria-label="La tua domanda" required></textarea><button class="primary" data-i="invia">Invia domanda</button><p class="mute" id="esito" role="status" data-i="privacy">Non inserire dati di pazienti.</p></form></section>
 </main>
 <nav role="tablist"></nav>
+<dialog id="pop"><h2 id="ptit"></h2><div id="plist"></div><button class="primary" id="ok">OK</button></dialog>
 <script>
 const $=s=>document.querySelector(s);
-const tabs={programma:'Programma',agenda:'Agenda',avvisi:'Avvisi',sede:'Sede',extra:'Extra'};
-let D,giorno=0,scelte=[];
-try{scelte=JSON.parse(localStorage.getItem('agenda'))||[]}catch(e){}
-function vai(id){for(const k in tabs){$('#'+k).hidden=k!==id;$('[data-t='+k+']').setAttribute('aria-selected',k===id)}scrollTo(0,0)}
-$('nav').innerHTML=Object.entries(tabs).map(([k,v])=>`<button role="tab" data-t="${k}">${v}</button>`).join('');
+const leggi=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const salva=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let lang=leggi('lang',(navigator.language||'').startsWith('it')?'it':'en');
+const L={
+it:{programma:'Programma',agenda:'Agenda',avvisi:'Avvisi',sede:'Sede',extra:'Extra',demo:'Programma dimostrativo: dati di esempio',mia:'La mia agenda',materiali:'Materiali',domande:'Domande ai relatori',ricevi:'Ricevi i cambi di programma. Su iPhone aggiungi prima l’app alla schermata Home.',attiva:'Attiva le notifiche',invia:'Invia domanda',privacy:'Non inserire dati di pazienti.',domanda:'La tua domanda',agg:'☆ Aggiungi',inAg:'★ In agenda',vuota:'Tocca ☆ nel programma per salvare una sessione.',mappa:'Apri la mappa',arrivo:'In arrivo',apri:'Apri',novita:'Novità',niente:'Nessun aggiornamento.',mod:'Sessione modificata',nuova:'Nuova sessione',tolta:'Sessione annullata',offline:'Programma non disponibile. Controlla la connessione.',noinvio:'Invio non ancora attivo.',ok:'Domanda inviata.',ko:'Invio non riuscito: riprova quando sei online.',noos:'Notifiche non disponibili. Su iPhone apri l’app dalla schermata Home.',nop:'Permesso non concesso: controlla le impostazioni.',on:'Notifiche attive. ID: ',wait:'Iscrizione non ancora registrata.'},
+en:{programma:'Programme',agenda:'My agenda',avvisi:'Alerts',sede:'Venue',extra:'More',demo:'Demo programme: sample data',mia:'My agenda',materiali:'Materials',domande:'Questions for speakers',ricevi:'Get programme changes. On iPhone, first add the app to your Home Screen.',attiva:'Turn on notifications',invia:'Send question',privacy:'Do not include patient data.',domanda:'Your question',agg:'☆ Add',inAg:'★ Saved',vuota:'Tap ☆ in the programme to save a session.',mappa:'Open map',arrivo:'Coming soon',apri:'Open',novita:'What’s new',niente:'No updates.',mod:'Session changed',nuova:'New session',tolta:'Session cancelled',offline:'Programme unavailable. Check your connection.',noinvio:'Sending is not active yet.',ok:'Question sent.',ko:'Not sent: try again when online.',noos:'Notifications unavailable. On iPhone, open the app from the Home Screen.',nop:'Permission not granted: check your settings.',on:'Notifications on. ID: ',wait:'Subscription not registered yet.'}};
+const t=k=>L[lang][k];
+const T=x=>x&&typeof x==='object'?x[lang]||x.en:x;
+const tabs=['programma','agenda','avvisi','sede','extra'];
+let D,giorno=0,scelte=leggi('agenda',[]),log=leggi('log',[]);
+function vai(id){for(const k of tabs){$('#'+k).hidden=k!==id;$('[data-t='+k+']').setAttribute('aria-selected',k===id)}scrollTo(0,0)}
+$('nav').innerHTML=tabs.map(k=>`<button role="tab" data-t="${k}"></button>`).join('');
 $('nav').onclick=e=>e.target.dataset.t&&vai(e.target.dataset.t);
 vai('programma');
-const card=s=>`<article class="card"><p class="mute">${D.giorni[s.g]}, ${s.ora} · ${s.sala}</p><h3>${s.titolo}</h3><p>${s.relatori}</p><br><button data-id="${s.id}" aria-pressed="${scelte.includes(s.id)}">${scelte.includes(s.id)?'★ In agenda':'☆ Aggiungi'}</button></article>`;
+const info=s=>`${T(D.giorni[s.g])}, ${s.ora} · ${T(s.sala)}`;
+const card=s=>`<article class="card"><p class="mute">${info(s)}</p><h3>${T(s.titolo)}</h3><p>${T(s.relatori)}</p><br><button data-id="${s.id}" aria-pressed="${scelte.includes(s.id)}">${t(scelte.includes(s.id)?'inAg':'agg')}</button></article>`;
+const voce=v=>{
+ if(v.tipo==='avviso')return `<div class="card"><p class="mute">${T(v.quando)}</p>${T(v.testo)}</div>`;
+ const s=v.s;return `<div class="card"><p class="mute">${t(v.tipo)}</p><h3>${T(s.titolo)}</h3>${s.info[lang]}<br>${T(s.relatori)}</div>`};
 function disegna(){
- $('#giorni').innerHTML=D.giorni.map((g,i)=>`<button data-g="${i}" aria-pressed="${i===giorno}">${g}</button>`).join('');
+ document.documentElement.lang=lang;$('#lang').value=lang;
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+ tabs.forEach(k=>$('[data-t='+k+']').textContent=t(k));
+ $('textarea').placeholder=t('domanda');
+ const n=log.filter(v=>!v.letto).length;$('#n').hidden=!n;$('#n').textContent=n;
+ if(!D)return;
+ $('#evento').textContent=T(D.sottotitolo);
+ $('#giorni').innerHTML=D.giorni.map((g,i)=>`<button data-g="${i}" aria-pressed="${i===giorno}">${T(g)}</button>`).join('');
  $('#lista').innerHTML=D.sessioni.filter(s=>s.g===giorno).map(card).join('');
- $('#mie').innerHTML=D.sessioni.filter(s=>scelte.includes(s.id)).map(card).join('')||'<p class="card">Tocca ☆ nel programma per salvare una sessione.</p>';
+ $('#mie').innerHTML=D.sessioni.filter(s=>scelte.includes(s.id)).map(card).join('')||`<p class="card">${t('vuota')}</p>`;
+ $('#news').innerHTML=D.avvisi.map(a=>voce({tipo:'avviso',...a})).join('');
+ $('#luogo').innerHTML=`<h3>${D.sede.nome}</h3><p>${D.sede.indirizzo}</p><br><a class="btn primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(D.sede.nome+' '+D.sede.indirizzo)}">${t('mappa')}</a>`;
+ $('#sale').innerHTML=D.sale.map(s=>`<div class="card"><h3>${T(s.nome)}</h3><p>${T(s.dove)}</p></div>`).join('');
+ $('#materiali').innerHTML=D.materiali.map(m=>`<div class="card"><h3>${T(m.titolo)}</h3>${m.url?`<a class="btn" href="${m.url}">${t('apri')}</a>`:`<p class="mute">${t('arrivo')}</p>`}</div>`).join('');
+ $('select[name=sessione]').innerHTML=D.sessioni.map(s=>`<option value="${s.titolo.it||s.titolo}">${T(s.titolo)}</option>`).join('');
+}
+function popup(voci){
+ $('#ptit').textContent=t('novita');
+ $('#plist').innerHTML=voci.map(voce).join('')||`<p class="card">${t('niente')}</p>`;
+ if(!$('#pop').open)$('#pop').showModal();
+}
+function chiudi(){log.forEach(v=>v.letto=true);salva('log',log);disegna()}
+$('#ok').onclick=()=>$('#pop').close();
+$('#pop').addEventListener('close',chiudi);
+$('#bell').onclick=()=>popup(log);
+$('#lang').onchange=e=>{lang=e.target.value;salva('lang',lang);disegna()};
+// confronta il programma con quello visto l'ultima volta
+function confronta(){
+ const ora={};D.sessioni.forEach(s=>{const info_={};for(const l of ['it','en']){const x=lang;lang=l;info_[l]=info(s);lang=x}ora[s.id]={titolo:s.titolo,relatori:s.relatori,info:info_}});
+ const prima=leggi('foto',null),visti=leggi('visti',[]),nuove=[];
+ D.avvisi.filter(a=>!visti.includes(a.id)).forEach(a=>nuove.push({tipo:'avviso',...a}));
+ if(prima){
+  for(const id in ora){if(!prima[id])nuove.push({tipo:'nuova',s:ora[id]});else if(JSON.stringify(prima[id])!==JSON.stringify(ora[id]))nuove.push({tipo:'mod',s:ora[id]})}
+  for(const id in prima)if(!ora[id])nuove.push({tipo:'tolta',s:prima[id]});
+ }
+ salva('foto',ora);salva('visti',D.avvisi.map(a=>a.id));
+ if(nuove.length){log=[...nuove,...log].slice(0,30);salva('log',log)}
+}
+function carica(){
+ fetch('programma.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+  D=d;confronta();disegna();
+  const nuove=log.filter(v=>!v.letto);if(nuove.length)popup(nuove);
+ }).catch(()=>{if(!D)$('#lista').innerHTML=`<p class="card">${t('offline')}</p>`});
 }
 document.querySelector('main').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.g){giorno=+b.dataset.g;disegna()}
- if(b.dataset.id){const id=b.dataset.id;scelte=scelte.includes(id)?scelte.filter(x=>x!==id):[...scelte,id];try{localStorage.setItem('agenda',JSON.stringify(scelte))}catch(e){}disegna()}
+ if(b.dataset.id){const id=b.dataset.id;scelte=scelte.includes(id)?scelte.filter(x=>x!==id):[...scelte,id];salva('agenda',scelte);disegna()}
 });
-fetch('programma.json').then(r=>r.json()).then(d=>{
- D=d;disegna();
- $('#evento').textContent=d.sottotitolo;
- $('#news').innerHTML=d.avvisi.map(a=>`<div class="card"><p class="mute">${a.quando}</p>${a.testo}</div>`).join('');
- $('#luogo').innerHTML=`<h3>${d.sede.nome}</h3><p>${d.sede.indirizzo}</p><br><a class="btn primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.sede.nome+' '+d.sede.indirizzo)}">Apri la mappa</a>`;
- $('#sale').innerHTML=d.sale.map(s=>`<div class="card"><h3>${s.nome}</h3><p>${s.dove}</p></div>`).join('');
- $('#materiali').innerHTML=d.materiali.map(m=>`<div class="card"><h3>${m.titolo}</h3>${m.url?`<a class="btn" href="${m.url}">Apri</a>`:'<p class="mute">In arrivo</p>'}</div>`).join('');
- $('select').innerHTML=d.sessioni.map(s=>`<option>${s.titolo}</option>`).join('');
-}).catch(()=>$('#lista').innerHTML='<p class="card">Programma non disponibile. Controlla la connessione e ricarica.</p>');
+disegna();carica();
+document.addEventListener('visibilitychange',()=>document.visibilityState==='visible'&&carica());
 $('#form').onsubmit=async e=>{
  e.preventDefault();const f=e.target,m=$('#esito');
- if(!D||!D.urlDomande){m.textContent='Invio non ancora attivo.';return}
- try{await fetch(D.urlDomande,{method:'POST',mode:'no-cors',body:new FormData(f)});m.textContent='Domanda inviata.';f.reset()}
- catch(x){m.textContent='Invio non riuscito: riprova quando sei online.'}
+ if(!D||!D.urlDomande){m.textContent=t('noinvio');return}
+ try{await fetch(D.urlDomande,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))});m.textContent=t('ok');f.reset()}
+ catch(x){m.textContent=t('ko')}
 };
-$('#push').onclick=()=>{
- const m=$('#pushmsg');
- if(!window.OneSignal||!OneSignal.Notifications){m.textContent='Notifiche non disponibili: controlla la connessione o blocchi nel browser.';return}
- OneSignal.Notifications.requestPermission().then(()=>m.textContent=OneSignal.Notifications.permission?'Notifiche attive.':'Notifiche non attive.');
+$('#push').onclick=async()=>{
+ const m=$('#pushmsg'),O=window.OneSignal;
+ if(!O||!O.Notifications){m.textContent=t('noos');return}
+ try{
+  await O.Notifications.requestPermission();
+  if(!O.Notifications.permission){m.textContent=t('nop');return}
+  await O.User.PushSubscription.optIn();
+  setTimeout(()=>{const id=O.User.PushSubscription.id;m.textContent=id?t('on')+id:t('wait')},3000);
+ }catch(x){m.textContent=x.message||x}
 };
-if('serviceWorker' in navigator)navigator.serviceWorker.register('OneSignalSDKWorker.js');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>

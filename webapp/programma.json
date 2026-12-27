@@ -1,16 +1,16 @@
 {
- "sottotitolo": "Torino, 15–17 aprile 2027",
+ "sottotitolo": {"it":"Torino, 15–17 aprile 2027","en":"Turin, 15–17 April 2027"},
  "urlDomande": "",
- "giorni": ["15 aprile","16 aprile","17 aprile"],
+ "giorni": [{"it":"15 aprile","en":"15 April"},{"it":"16 aprile","en":"16 April"},{"it":"17 aprile","en":"17 April"}],
  "sessioni": [
-  {"id":"s1","g":0,"ora":"09:00–10:30","sala":"Sala A","titolo":"Sindromi coronariche acute","relatori":"Relatore 1, Relatore 2"},
-  {"id":"s2","g":0,"ora":"11:00–12:30","sala":"Sala B","titolo":"Scompenso cardiaco","relatori":"Relatore 3"},
-  {"id":"s3","g":1,"ora":"09:00–10:30","sala":"Sala A","titolo":"TAVI: casi clinici","relatori":"Relatore 4, Relatore 5"},
-  {"id":"s4","g":1,"ora":"11:00–12:30","sala":"Sala B","titolo":"Aritmie","relatori":"Relatore 6"},
-  {"id":"s5","g":2,"ora":"09:00–10:30","sala":"Sala A","titolo":"Imaging intracoronarico","relatori":"Relatore 7"}
+  {"id":"s1","g":0,"ora":"09:00–10:30","sala":{"it":"Sala A","en":"Room A"},"titolo":{"it":"Sindromi coronariche acute","en":"Acute coronary syndromes"},"relatori":"Relatore 1, Relatore 2"},
+  {"id":"s2","g":0,"ora":"11:00–12:30","sala":{"it":"Sala B","en":"Room B"},"titolo":{"it":"Scompenso cardiaco","en":"Heart failure"},"relatori":"Relatore 3"},
+  {"id":"s3","g":1,"ora":"09:00–10:30","sala":{"it":"Sala A","en":"Room A"},"titolo":{"it":"TAVI: casi clinici","en":"TAVI: clinical cases"},"relatori":"Relatore 4, Relatore 5"},
+  {"id":"s4","g":1,"ora":"11:00–12:30","sala":{"it":"Sala B","en":"Room B"},"titolo":{"it":"Aritmie","en":"Arrhythmias"},"relatori":"Relatore 6"},
+  {"id":"s5","g":2,"ora":"09:00–10:30","sala":{"it":"Sala A","en":"Room A"},"titolo":{"it":"Imaging intracoronarico","en":"Intracoronary imaging"},"relatori":"Relatore 7"}
  ],
- "avvisi": [{"quando":"Esempio","testo":"La sessione sulle aritmie si sposta in Sala B."}],
+ "avvisi": [{"id":"a1","quando":{"it":"Esempio","en":"Sample"},"testo":{"it":"La sessione sulle aritmie si sposta in Sala B.","en":"The arrhythmia session moves to Room B."}}],
  "sede": {"nome":"Centro Congressi Lingotto","indirizzo":"Via Nizza 280, Torino"},
- "sale": [{"nome":"Sala A","dove":"Posizione da definire"},{"nome":"Sala B","dove":"Posizione da definire"}],
- "materiali": [{"titolo":"Presentazioni","url":""},{"titolo":"Abstract","url":""}]
+ "sale": [{"nome":{"it":"Sala A","en":"Room A"},"dove":{"it":"Posizione da definire","en":"Location to be confirmed"}},{"nome":{"it":"Sala B","en":"Room B"},"dove":{"it":"Posizione da definire","en":"Location to be confirmed"}}],
+ "materiali": [{"titolo":{"it":"Presentazioni","en":"Slides"},"url":""},{"titolo":"Abstract","url":""}]
 }
