@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="it"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Change in Cardiology</title>
+<meta name="theme-color" content="#0d1024">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+window.OneSignalDeferred=window.OneSignalDeferred||[];
+OneSignalDeferred.push(async function(OneSignal){await OneSignal.init({appId:"14e0616f-1942-4e99-98e2-c7591b690bed"});});
+</script>
+<style>
+:root{--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s6:48px;--t0:.8rem;--t1:1rem;--t2:1.25rem;--t3:1.563rem;--t4:2.441rem;--bg:#0d1024;--ink:#f4f2f7;--mute:#b4b4cc;--red:#ff3b52;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:var(--t1)/1.5 Inter,sans-serif;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60vmax at 100% 0,rgba(217,4,41,.35),transparent 60%),radial-gradient(60vmax at 0 80%,rgba(64,88,220,.3),transparent 60%)}
+h1,h2,h3{font-family:Outfit,sans-serif;line-height:1.15}
+header{min-height:40vh;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--s6) + env(safe-area-inset-top)) var(--s3) var(--s4);background:radial-gradient(circle at 80% 20%,#d90429,transparent 55%),linear-gradient(160deg,#3a0715,#0d1024)}
+h1{font-size:var(--t4);max-width:12ch;margin-bottom:var(--s1)}
+main{max-width:720px;margin:auto;padding:var(--s3) var(--s2)}
+h2{font-size:var(--t3);margin-bottom:var(--s2)}h3{font-size:var(--t2);margin:var(--s1) 0}
+.card,nav{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.card{border-radius:24px;padding:var(--s3);margin-bottom:var(--s2)}
+.mute{color:var(--mute);font-size:var(--t0)}
+button,.btn,input,select,textarea{font:inherit;border-radius:16px;padding:var(--s1) var(--s2);min-height:48px;border:1px solid var(--line);background:var(--glass);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;text-decoration:none}
+button[aria-pressed=true],.primary{background:#d90429;border-color:#d90429}
+input,select,textarea{width:100%;margin-bottom:var(--s2)}option{color:#000}
+.row{display:flex;gap:var(--s1);margin-bottom:var(--s2);flex-wrap:wrap}
+nav{position:fixed;left:var(--s1);right:var(--s1);bottom:calc(var(--s1) + env(safe-area-inset-bottom));max-width:720px;margin:auto;border-radius:24px;display:flex;padding:var(--s1);background:rgba(20,22,48,.8)}
+nav button{flex:1;border:0;background:none;padding:0;font-size:var(--t0)}
+nav button[aria-selected=true]{background:#d90429}
+section[hidden]{display:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+</style></head><body>
+<header><h1>Change in Cardiology</h1><p id="evento"></p><p class="mute">Programma dimostrativo: dati di esempio</p></header>
+<main>
+<section id="programma"><h2>Programma</h2><div class="row" id="giorni"></div><div id="lista"></div></section>
+<section id="agenda" hidden><h2>La mia agenda</h2><div id="mie"></div></section>
+<section id="avvisi" hidden><h2>Avvisi</h2>
+<div class="card"><p>Ricevi i cambi di programma. Su iPhone aggiungi prima l’app alla schermata Home.</p><br><button class="primary" id="push">Attiva le notifiche</button><p class="mute" id="pushmsg" role="status"></p></div><div id="news"></div></section>
+<section id="sede" hidden><h2>Sede</h2><div class="card" id="luogo"></div><div id="sale"></div></section>
+<section id="extra" hidden><h2>Materiali</h2><div id="materiali"></div>
+<h2>Domande ai relatori</h2><form class="card" id="form"><select name="sessione" aria-label="Sessione" required></select><textarea name="domanda" rows="4" maxlength="500" placeholder="La tua domanda" aria-label="La tua domanda" required></textarea><button class="primary">Invia domanda</button><p class="mute" id="esito" role="status">Non inserire dati di pazienti.</p></form></section>
+</main>
+<nav role="tablist"></nav>
+<script>
+const $=s=>document.querySelector(s);
+const tabs={programma:'Programma',agenda:'Agenda',avvisi:'Avvisi',sede:'Sede',extra:'Extra'};
+let D,giorno=0,scelte=[];
+try{scelte=JSON.parse(localStorage.getItem('agenda'))||[]}catch(e){}
+function vai(id){for(const k in tabs){$('#'+k).hidden=k!==id;$('[data-t='+k+']').setAttribute('aria-selected',k===id)}scrollTo(0,0)}
+$('nav').innerHTML=Object.entries(tabs).map(([k,v])=>`<button role="tab" data-t="${k}">${v}</button>`).join('');
+$('nav').onclick=e=>e.target.dataset.t&&vai(e.target.dataset.t);
+vai('programma');
+const card=s=>`<article class="card"><p class="mute">${D.giorni[s.g]}, ${s.ora} · ${s.sala}</p><h3>${s.titolo}</h3><p>${s.relatori}</p><br><button data-id="${s.id}" aria-pressed="${scelte.includes(s.id)}">${scelte.includes(s.id)?'★ In agenda':'☆ Aggiungi'}</button></article>`;
+function disegna(){
+ $('#giorni').innerHTML=D.giorni.map((g,i)=>`<button data-g="${i}" aria-pressed="${i===giorno}">${g}</button>`).join('');
+ $('#lista').innerHTML=D.sessioni.filter(s=>s.g===giorno).map(card).join('');
+ $('#mie').innerHTML=D.sessioni.filter(s=>scelte.includes(s.id)).map(card).join('')||'<p class="card">Tocca ☆ nel programma per salvare una sessione.</p>';
+}
+document.querySelector('main').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.g){giorno=+b.dataset.g;disegna()}
+ if(b.dataset.id){const id=b.dataset.id;scelte=scelte.includes(id)?scelte.filter(x=>x!==id):[...scelte,id];try{localStorage.setItem('agenda',JSON.stringify(scelte))}catch(e){}disegna()}
+});
+fetch('programma.json').then(r=>r.json()).then(d=>{
+ D=d;disegna();
+ $('#evento').textContent=d.sottotitolo;
+ $('#news').innerHTML=d.avvisi.map(a=>`<div class="card"><p class="mute">${a.quando}</p>${a.testo}</div>`).join('');
+ $('#luogo').innerHTML=`<h3>${d.sede.nome}</h3><p>${d.sede.indirizzo}</p><br><a class="btn primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.sede.nome+' '+d.sede.indirizzo)}">Apri la mappa</a>`;
+ $('#sale').innerHTML=d.sale.map(s=>`<div class="card"><h3>${s.nome}</h3><p>${s.dove}</p></div>`).join('');
+ $('#materiali').innerHTML=d.materiali.map(m=>`<div class="card"><h3>${m.titolo}</h3>${m.url?`<a class="btn" href="${m.url}">Apri</a>`:'<p class="mute">In arrivo</p>'}</div>`).join('');
+ $('select').innerHTML=d.sessioni.map(s=>`<option>${s.titolo}</option>`).join('');
+}).catch(()=>$('#lista').innerHTML='<p class="card">Programma non disponibile. Controlla la connessione e ricarica.</p>');
+$('#form').onsubmit=async e=>{
+ e.preventDefault();const f=e.target,m=$('#esito');
+ if(!D||!D.urlDomande){m.textContent='Invio non ancora attivo.';return}
+ try{await fetch(D.urlDomande,{method:'POST',mode:'no-cors',body:new FormData(f)});m.textContent='Domanda inviata.';f.reset()}
+ catch(x){m.textContent='Invio non riuscito: riprova quando sei online.'}
+};
+$('#push').onclick=()=>{
+ const m=$('#pushmsg');
+ if(!window.OneSignal||!OneSignal.Notifications){m.textContent='Notifiche non disponibili: controlla la connessione o blocchi nel browser.';return}
+ OneSignal.Notifications.requestPermission().then(()=>m.textContent=OneSignal.Notifications.permission?'Notifiche attive.':'Notifiche non attive.');
+};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('OneSignalSDKWorker.js');
+</script></body></html>
