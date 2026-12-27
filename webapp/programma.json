@@ -9,7 +9,7 @@
   {"id":"s4","g":1,"ora":"11:00–12:30","sala":{"it":"Sala B","en":"Room B"},"titolo":{"it":"Aritmie","en":"Arrhythmias"},"relatori":"Relatore 6"},
   {"id":"s5","g":2,"ora":"09:00–10:30","sala":{"it":"Sala A","en":"Room A"},"titolo":{"it":"Imaging intracoronarico","en":"Intracoronary imaging"},"relatori":"Relatore 7"}
  ],
- "avvisi": [{"id":"a1","quando":{"it":"Cambio Orario","en":"Change Schedule"},"testo":{"it":"La presentazione del Dr. Musumeci è stata ri-schedulata alle 13:00 (1:00PM) a causa di problemi tecnici nell'aula Amsterdam, l'aura rimarrà Amsterdam.","en":"The presentation of the Dr. Musumeci has been rescheduled to 13:00 (1:00PM) due to technical problem in the room Amsterdam. The room remain Amsterdam."}}],
+ "avvisi": [{"id":"a2","quando":{"it":"Cambio Orario","en":"Change Schedule"},"testo":{"it":"La presentazione del Dr. Musumeci è stata ri-schedulata alle 13:00 (1:00PM) a causa di problemi tecnici nell'aula Amsterdam, l'aura rimarrà Amsterdam.","en":"The presentation of the Dr. Musumeci has been rescheduled to 13:00 (1:00PM) due to technical problem in the room Amsterdam. The room remain Amsterdam."}}],
  "sede": {"nome":"Centro Congressi Lingotto","indirizzo":"Via Nizza 280, Torino"},
  "sale": [{"nome":{"it":"Sala A","en":"Room A"},"dove":{"it":"Posizione da definire","en":"Location to be confirmed"}},{"nome":{"it":"Sala B","en":"Room B"},"dove":{"it":"Posizione da definire","en":"Location to be confirmed"}}],
  "materiali": [{"titolo":{"it":"Presentazioni","en":"Slides"},"url":""},{"titolo":"Abstract","url":""}]
