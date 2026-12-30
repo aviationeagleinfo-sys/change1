@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Verifica email – CHANGE in Cardiology</title>
+<style>
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:#0a3d91; font:16px/1.5 system-ui,sans-serif; color:#fff; }
+  main { box-sizing:border-box; width:min(92vw,400px); padding:24px 0; text-align:center; }
+  img { max-width:240px; width:70%; }
+  .card { background:#fff; color:#14213d; border-radius:16px; padding:24px; margin:24px 0 16px; }
+  input, .card button { box-sizing:border-box; width:100%; font:inherit; padding:12px; margin-top:12px; border-radius:10px; }
+  input { border:1px solid #b8c2d1; }
+  .card button { border:0; background:#0a3d91; color:#fff; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.5; }
+  nav button { background:none; border:0; color:#fff; font:inherit; padding:8px 12px; cursor:pointer; }
+  #error { color:#b42318; }
+</style>
+</head>
+<body>
+<main>
+  <img src="https://changeincardiology.it/wp-content/uploads/2025/12/Logo2.png" alt="CHANGE in Cardiology">
+  <div class="card">
+    <p id="message">…</p>
+    <form id="form" hidden>
+      <button id="button"></button>
+    </form>
+    <p id="error" role="alert"></p>
+  </div>
+  <nav><button data-lang="it">Italiano</button><button data-lang="en">English</button><button data-lang="ar">العربية</button></nav>
+</main>
+<script>
+const T = {
+  "it": {
+    "ask": "Conferma il tuo indirizzo email.",
+    "button": "Conferma",
+    "done": "Email confermata. Ora puoi tornare nell’app.",
+    "invalid": "Il link è scaduto o è già stato usato. Richiedine uno nuovo dall’app.",
+    "generic": "Qualcosa è andato storto. Riprova."
+  },
+  "en": {
+    "ask": "Confirm your email address.",
+    "button": "Confirm",
+    "done": "Email confirmed. You can go back to the app.",
+    "invalid": "This link has expired or was already used. Request a new one in the app.",
+    "generic": "Something went wrong. Try again."
+  },
+  "ar": {
+    "ask": "أكّد بريدك الإلكتروني.",
+    "button": "تأكيد",
+    "done": "تم تأكيد البريد. يمكنك العودة إلى التطبيق.",
+    "invalid": "انتهت صلاحية الرابط أو سبق استخدامه. اطلب رابطًا جديدًا من التطبيق.",
+    "generic": "حدث خطأ. حاول مجددًا."
+  }
+};
+const query = new URLSearchParams(location.search);
+const mode = query.get("mode"), oobCode = query.get("oobCode"), apiKey = query.get("apiKey");
+let lang = (query.get("lang") || navigator.language || "it").slice(0, 2);
+if (!T[lang]) lang = "en";
+const $ = id => document.getElementById(id);
+let messageKey = "", errorKey = "", email = "";
+
+function render() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  $("message").textContent = messageKey ? t[messageKey] + (messageKey === "ask" ? email : "") : "…";
+  $("error").textContent = errorKey ? t[errorKey] : "";
+  $("button").textContent = t.button;
+  for (const input of document.querySelectorAll("input")) {
+    input.placeholder = t[input.id];
+    input.setAttribute("aria-label", t[input.id]);
+  }
+}
+for (const b of document.querySelectorAll("nav button")) b.onclick = () => { lang = b.dataset.lang; render(); };
+
+async function call(method, body) {
+  const response = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:${method}?key=${encodeURIComponent(apiKey)}`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error?.message || "");
+  return data;
+}
+function keyFor(error) {
+  if (/OOB_CODE|USER_DISABLED|USER_NOT_FOUND/.test(error.message)) return "invalid";
+  if (/WEAK_PASSWORD|PASSWORD_DOES_NOT_MEET/.test(error.message)) return "weak";
+  return "generic";
+}
+function show(key) { messageKey = key; errorKey = ""; $("form").hidden = key !== "ask"; render(); }
+function onSubmit(action) {
+  $("form").onsubmit = async event => {
+    event.preventDefault();
+    $("button").disabled = true;
+    try { await action(); show("done"); }
+    catch (error) { errorKey = keyFor(error); $("button").disabled = false; render(); }
+  };
+}
+// Firebase ha un solo URL azione: il cambio password viene girato alla sua pagina.
+if (mode === "resetPassword") {
+  location.replace("cambio-password.html" + location.search);
+} else if (oobCode && apiKey && ["verifyEmail", "verifyAndChangeEmail", "recoverEmail"].includes(mode)) {
+  onSubmit(() => call("update", { oobCode }));
+  if (mode === "recoverEmail") {
+    Object.assign(T.it, { ask: "Vuoi ripristinare l’email precedente?", done: "Email ripristinata." });
+    Object.assign(T.en, { ask: "Restore your previous email?", done: "Email restored." });
+    Object.assign(T.ar, { ask: "هل تريد استعادة بريدك السابق؟", done: "تمت استعادة البريد." });
+  }
+  show("ask");   // serve un tocco: i filtri antispam non consumano il codice
+} else {
+  show("invalid");
+}
+</script>
+</body>
+</html>
