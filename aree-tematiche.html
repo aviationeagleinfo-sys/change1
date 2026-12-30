@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aree Tematiche | Change 15-16-17 Aprile 2027 - Dr. Giuseppe Musumeci</title>
+<meta name="description" content="Scopri le aree tematiche di Change in Cardiology 2027: cardiologia clinica, innovazione tecnologica, TAVI, MitraClip e formazione.">
+<meta name="author" content="Change In Cardiology - Dr. Musumeci">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://change.drgiuseppemusumeci.com/aree-tematiche.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://change.drgiuseppemusumeci.com/aree-tematiche.html">
+<meta property="og:site_name" content="Change in Cardiology">
+<meta property="og:title" content="Aree Tematiche | CHANGE 15-16-17 Aprile 2027">
+<meta property="og:description" content="Clinica, innovazione tecnologica e confronto intergenerazionale nella cardiologia moderna.">
+<meta property="og:image" content="https://www.drgiuseppemusumeci.com/mitraclip.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/x-icon" href="media/favicon.ico">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+<style>
+:root{--bg-main:#395296;--titles-gold:#f8c200;--accent-coral:#eb966a;--text-light:#d6dcea;--dark-overlay:rgba(0,0,0,.2);--column-base:rgba(214,220,234,.1)}
+body{background:var(--bg-main);color:var(--text-light);font-family:'Inter',sans-serif;line-height:1.8;overflow-x:hidden}
+h1,h2,h3,h4,h5,.widget-title{font-family:'Outfit',sans-serif;color:var(--titles-gold);font-weight:700}
+.greek-column{position:fixed;top:0;width:60px;height:100vh;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.1),var(--column-base) 20%,rgba(255,255,255,.05) 35%,var(--column-base) 50%,rgba(0,0,0,.1) 65%,var(--column-base) 80%,rgba(0,0,0,.1));background-size:30px 100%}
+.col-left{left:15px}.col-right{right:15px}
+.navbar{background:rgba(42,61,114,.95);border-bottom:4px solid var(--accent-coral);padding:1rem 0;backdrop-filter:blur(10px)}
+.navbar-brand{font-family:'Outfit',sans-serif;font-weight:700;color:#fff!important}
+.brand-accent{color:var(--titles-gold)}
+.nav-link{color:var(--text-light)!important;font-size:.85rem;font-weight:700;text-transform:uppercase}
+.nav-link:hover{color:var(--titles-gold)!important}
+.navbar-toggler{color:#fff;border:none}
+.btn-medical{background:var(--accent-coral);color:#fff;border-radius:50px;padding:8px 20px;font-weight:700;border:none}
+.btn-medical:hover{background:var(--titles-gold);color:var(--bg-main)}
+.dropdown-menu{background:#2a3d72;border:1px solid var(--accent-coral)}
+.dropdown-item{color:var(--text-light)}.dropdown-item:hover{background:var(--accent-coral);color:#fff}
+#user-info{display:none;align-items:center;gap:15px;background:var(--dark-overlay);padding:5px 15px;border-radius:50px}
+#user-name{font-size:.75rem;font-weight:700;color:var(--titles-gold)}
+.profile-header{padding:80px 0 40px;border-bottom:1px solid rgba(255,255,255,.05)}
+.teal-divider{width:60px;height:5px;background:var(--accent-coral);margin:25px 0;border-radius:10px}
+.searchable-unit{background:rgba(255,255,255,.03);padding:30px;border-radius:24px;border:1px solid rgba(255,255,255,.05);margin-bottom:30px}
+.topic-card{border-left:5px solid var(--accent-coral)}
+.topic-card.gold-border{border-left-color:var(--titles-gold)}
+.news-tag{color:var(--accent-coral);font-weight:800;font-size:.75rem;text-transform:uppercase;letter-spacing:2px}
+.topic-chip{display:inline-block;background:var(--dark-overlay);color:var(--text-light);border:1px solid rgba(235,150,106,.35);padding:4px 12px;border-radius:50px;font-size:.78rem;margin:4px 6px 0 0}
+.highlight-box{border-left:6px solid var(--accent-coral);background:var(--dark-overlay);padding:25px 30px;margin:30px 0;font-style:italic;color:#fff;border-radius:0 20px 20px 0}
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:25px}
+.filter-btn{background:var(--dark-overlay);color:var(--text-light);border:1px solid rgba(255,255,255,.15);border-radius:50px;padding:8px 18px;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px}
+.filter-btn.active,.filter-btn:hover{background:var(--accent-coral);color:#fff;border-color:var(--accent-coral)}
+.sidebar-widget{background:rgba(0,0,0,.1);padding:25px;border-radius:20px}
+.main-footer{background:rgba(0,0,0,.2);color:var(--text-light);padding:60px 0 30px;border-top:6px solid var(--titles-gold)}
+.footerbox{background:rgba(42,61,114,.95)}
+.footer-link{color:#c3c8d6;text-decoration:none;display:block;margin-bottom:8px}
+.footer-link:hover{color:var(--accent-coral)}
+.btn-medical-custom{background:var(--accent-coral);color:#fff;border-radius:50px;padding:12px 28px;font-weight:700;font-family:'Outfit',sans-serif;text-transform:uppercase;letter-spacing:1.2px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin-bottom:15px;width:100%;font-size:.85rem}
+.btn-medical-custom:hover{background:var(--titles-gold);color:var(--bg-main)}
+@media (min-width:992px){.main-wrapper{height:calc(100vh - 200px);overflow:hidden}.scroll-column{height:100%;overflow-y:auto;scrollbar-color:var(--accent-coral) transparent}.content-section{border-right:1px solid rgba(255,255,255,.05)}}
+#cookie-settings-trigger{position:fixed;bottom:20px;left:20px;width:48px;height:48px;border-radius:50%;background:var(--bg-main);color:var(--accent-coral);border:2px solid var(--accent-coral);z-index:9998}
+.cookie-overlay{position:fixed;inset:0;background:rgba(26,38,71,.9);z-index:9999;display:none;align-items:center;justify-content:center;padding:20px}
+.cookie-card{background:var(--bg-main);padding:35px;max-width:450px;width:100%;border-top:6px solid var(--accent-coral);border-radius:0 0 15px 15px;text-align:center}
+.cookie-actions{display:flex;gap:12px;margin:25px 0}
+.btn-cookie{flex:1;padding:14px;border:none;font-weight:700;font-size:.8rem;border-radius:4px}
+.btn-accept{background:var(--accent-coral);color:#fff}.btn-reject{background:rgba(255,255,255,.1);color:var(--text-light)}
+</style>
+</head>
+<body>
+<div class="greek-column col-left"></div>
+<div class="greek-column col-right"></div>
+<nav class="navbar navbar-expand-lg sticky-top shadow-lg" id="global-navbar"></nav>
+<script src="navbar.js?v=1492"></script>
+
+<header class="profile-header">
+  <div class="container text-center text-lg-start">
+    <h6 class="text-uppercase fw-bold small mb-2" style="color:var(--accent-coral);letter-spacing:2px">Change in Cardiology 2027</h6>
+    <h1 class="display-4 fw-bold">Aree Tematiche</h1>
+    <div class="teal-divider mx-auto mx-lg-0"></div>
+  </div>
+</header>
+
+<main class="main-wrapper">
+  <div class="container h-100">
+    <div class="row h-100 g-lg-5">
+      <div class="col-lg-8 scroll-column content-section pt-4 pb-5">
+
+        <div class="filter-bar" role="group" aria-label="Filtra aree tematiche">
+          <button type="button" class="filter-btn active" onclick="filterTopics('all', this)">Tutte</button>
+          <button type="button" class="filter-btn" onclick="filterTopics('clinica', this)">01. Clinica</button>
+          <button type="button" class="filter-btn" onclick="filterTopics('innovazione', this)">02. Innovazione</button>
+          <button type="button" class="filter-btn" onclick="filterTopics('formazione', this)">03. Formazione</button>
+        </div>
+
+        <!-- Area 01 -->
+        <div id="clinica" class="searchable-unit topic-card" data-topic="clinica">
+          <span class="news-tag">Area 01 &bull; Cardiologia Clinica</span>
+          <h2 class="mt-1">Dalla Linea Guida alla Scelta Quotidiana</h2>
+          <p>Analisi di scenari clinici concreti, gestione delle comorbilità e personalizzazione delle terapie quando il paziente reale presenta sfumature che richiedono esperienza e tempestività decisionale.</p>
+          <div>
+            <span class="topic-chip">Paziente complesso</span>
+            <span class="topic-chip">Prevenzione cardiovascolare</span>
+            <span class="topic-chip">Continuità ospedale-territorio</span>
+            <span class="topic-chip">Linee guida nella pratica</span>
+          </div>
+        </div>
+
+        <!-- Area 02 -->
+        <div id="innovazione" class="searchable-unit topic-card gold-border" data-topic="innovazione">
+          <span class="news-tag">Area 02 &bull; Tecnologie &amp; Interventistica</span>
+          <h2 class="mt-1">Innovazione Tecnologica e Rete Cardiologica</h2>
+          <p>Focus sulle nuove metodiche diagnostiche e terapeutiche in cardiologia interventistica e strutturale, sull'integrazione digitale e sul coordinamento efficace tra pronto soccorso, terapia intensiva, reparto e territorio.</p>
+          <div>
+            <span class="topic-chip">TAVI</span>
+            <span class="topic-chip">MitraClip</span>
+            <span class="topic-chip">Imaging avanzato</span>
+            <span class="topic-chip">Rete cardiologica digitale</span>
+          </div>
+        </div>
+
+        <!-- Area 03 -->
+        <div id="formazione" class="searchable-unit topic-card" data-topic="formazione">
+          <span class="news-tag">Area 03 &bull; Dialogo &amp; Crescita</span>
+          <h2 class="mt-1">Dialogo tra Maestri e Nuove Generazioni</h2>
+          <p>Spazio aperto al confronto diretto tra esperti affermati e giovani specialisti in formazione, per costruire una comunità scientifica solida, curiosa e pronta alle sfide future della cardiologia italiana.</p>
+          <div>
+            <span class="topic-chip">Discussione di casi reali</span>
+            <span class="topic-chip">Confronto intergenerazionale</span>
+            <span class="topic-chip">Young Cardiologists</span>
+            <span class="topic-chip">Aggiornamento continuo</span>
+          </div>
+        </div>
+
+        <div class="highlight-box shadow">
+          "Il vero 'Change' non è sostituire un uomo con una macchina, ma potenziare l'intelligenza del clinico."
+        </div>
+
+      </div>
+
+      <div class="col-lg-4 scroll-column sidebar pt-4 pb-5 text-center">
+        <div class="sidebar-widget mb-4">
+          <h5 class="widget-title">Parametri di Missione</h5>
+          <p class="mb-2 fw-semibold"><i class="bi bi-calendar-event me-2" style="color:var(--accent-coral)"></i>15 - 16 - 17 Aprile 2027</p>
+          <p class="mb-0 fw-semibold"><i class="bi bi-activity text-info me-2"></i>Hub Mauriziano: <strong>FULL OPS</strong></p>
+        </div>
+
+        <a href="save-the-date.html" class="btn-medical-custom"><i class="bi bi-calendar-check me-2"></i>Save the Date</a>
+        <a href="storia.html" class="btn-medical-custom">Inizia il Cambiamento</a>
+        <a href="https://whatsapp.com/channel/0029VaDcoLrFsn0aNZcDEn2M" target="_blank" rel="noopener" class="btn-medical-custom"><i class="bi bi-whatsapp me-2"></i>Whatsapp Channel</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="footerbox">
+  <footer class="main-footer" id="global-footer"></footer>
+  <script src="footer.js?v=2063"></script>
+</div>
+
+<button id="cookie-settings-trigger" onclick="toggleCookieBanner()" aria-label="Impostazioni cookie"><i class="bi bi-gear-fill fs-5"></i></button>
+<div id="cookie-overlay" class="cookie-overlay">
+  <div class="cookie-card">
+    <i class="bi bi-shield-lock-fill" style="font-size:3rem;color:var(--accent-coral)"></i>
+    <h3>Privacy &amp; Cookie</h3>
+    <p>Ottimizza la tua rotta navigazionale abilitando i cookie di analisi per migliorare l'esperienza sul sito.</p>
+    <div class="cookie-actions">
+      <button onclick="handleConsent('granted')" class="btn-cookie btn-accept">Accetta tutti</button>
+      <button onclick="handleConsent('denied')" class="btn-cookie btn-reject">Solo necessari</button>
+    </div>
+    <a href="privacy.html" style="color:var(--accent-coral)">Informativa sulla privacy</a>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HYME8VH6Y5"></script>
+<script>
+// Filtro rapido aree tematiche
+function filterTopics(topic, btn){
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.topic-card').forEach(card => {
+    card.style.display = (topic === 'all' || card.dataset.topic === topic) ? 'block' : 'none';
+  });
+}
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+const consent = s => ({ analytics_storage: s, ad_storage: s, ad_user_data: s, ad_personalization: s });
+gtag('consent', 'default', consent(localStorage.getItem('cookie_consent_status') === 'granted' ? 'granted' : 'denied'));
+gtag('js', new Date());
+gtag('config', 'G-HYME8VH6Y5');
+
+function toggleCookieBanner(){
+  const o = document.getElementById('cookie-overlay');
+  o.style.display = o.style.display === 'flex' ? 'none' : 'flex';
+}
+function handleConsent(s){
+  localStorage.setItem('cookie_consent_status', s);
+  sessionStorage.setItem('cookie_banner_shown_session', 'true');
+  gtag('consent', 'update', consent(s));
+  document.getElementById('cookie-overlay').style.display = 'none';
+}
+function banner(){
+  if (!localStorage.getItem('cookie_consent_status') && !sessionStorage.getItem('cookie_banner_shown_session')) setTimeout(toggleCookieBanner, 1500);
+}
+
+if (window.firebase && firebase.auth) {
+  if (!firebase.apps.length) firebase.initializeApp({
+    apiKey: "AIzaSyCt6Ti-xk-_7j-CI_MLILkjj6fJem9VPOY",
+    authDomain: "giuseppe-4c318.firebaseapp.com",
+    projectId: "giuseppe-4c318",
+    storageBucket: "giuseppe-4c318.firebasestorage.app",
+    messagingSenderId: "658885311131",
+    appId: "1:658885311131:web:9bb26a19cec41dd331e43e"
+  });
+  const auth = firebase.auth();
+  window.logout = () => auth.signOut().then(() => location.reload());
+  auth.onAuthStateChanged(user => {
+    const btn = document.getElementById('btn-login-nav');
+    const info = document.getElementById('user-info');
+    const name = document.getElementById('user-name');
+    if (btn) btn.style.display = user ? 'none' : 'inline-block';
+    if (info) info.style.display = user ? 'flex' : 'none';
+    if (user && name) name.textContent = user.displayName || user.email.split('@')[0];
+    if (!user) banner();
+  });
+} else banner();
+</script>
+</body>
+</html>
