@@ -48,9 +48,10 @@ document.addEventListener("DOMContentLoaded", function() {
                         <a href="login.html" class="footer-link">Accesso</a>
                         <a href="https://drgiuseppemusumeci.com/news.html" class="footer-link">Aggiornamenti</a>
                         <a href="https://drgiuseppemusumeci.com/security/operatori.html" class="footer-link">Operatori - RESERVED</a>
-                        <a href="congresso" class="footer-link">dove & Quando</a>
+                        <a href="congresso" class="footer-link">Dove & Quando</a>
                         <a href="storia.html" class="footer-link">Storia del Congresso</a>
-                        <a href="partecipa" class="footer-link">Partecipa anche Tu!</a>
+                        <a href="aree-tematiche" class="footer-link">Aree Tematiche</a>
+                        <a href="save-the-date" class="footer-link">Save The Date</a>
                     </nav>
                 </div>
                 <div class="col-6 col-lg-4">
